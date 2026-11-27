@@ -123,6 +123,27 @@ docker compose down
 DevPilot can be deployed for free as a public demo (Vercel + Render + Neon), with a guest
 "Try the live demo" mode limited to preset repositories. See **[DEPLOY.md](DEPLOY.md)**.
 
+## Evaluation
+
+`eval/devpilot-questions.yaml` holds ~25 questions about this codebase, each with the file(s) that
+answer it. The evaluation runs them through the same retrieval code the chat uses (no chat model
+calls) and reports how often the right file comes back: recall@1/3/5/8/10 and MRR, overall and per
+category, plus a per-question table.
+
+1. Index the repo locally first (sign in as owner → Sync → Index, and wait for **Ready**).
+2. With the database running (`docker compose up -d db`), from `backend/`:
+
+   ```bash
+   ./gradlew bootRun --args='--spring.profiles.active=eval --eval.repo=mshirish/DevPilot --eval.label=baseline'
+   ```
+
+   On Windows PowerShell use `.\gradlew bootRun --args="--spring.profiles.active=eval --eval.repo=mshirish/DevPilot --eval.label=baseline"`.
+
+It prints the summary and writes `eval/results/<date>-<label>.md` and `.json`, recording the app
+commit, the indexed repo commit, embedding model, chunk settings and question file version. Each
+question costs one embedding request (~25 per run). It is not part of the test suite or CI; the
+metric code and the question file are unit tested there.
+
 ## Project Structure
 
 ```text
@@ -161,11 +182,16 @@ The backend handles authentication, repository operations, indexing, and AI inte
 - [x] PostgreSQL and JPA integration
 - [x] GitHub OAuth authentication
 - [x] Repository management foundation
-- [ ] Complete repository indexing pipeline
-- [ ] Integrate semantic search with pgvector
-- [ ] Implement repository-aware AI chat
-- [ ] Add indexing progress and error handling
-- [ ] End-to-end testing and deployment
+- [x] Complete repository indexing pipeline
+- [x] Integrate semantic search with pgvector
+- [x] Implement repository-aware AI chat
+- [x] Add indexing progress and error handling
+- [x] Deployment (free tier, public demo mode)
+- [x] Retrieval evaluation harness (see [Evaluation](#evaluation))
+- [ ] Code-aware chunking and line-level citations
+- [ ] Hybrid search (Postgres full-text + pgvector)
+- [ ] Starter questions, answer cache and sources panel
+- [ ] Incremental re-indexing
 
 ## Contributors
 

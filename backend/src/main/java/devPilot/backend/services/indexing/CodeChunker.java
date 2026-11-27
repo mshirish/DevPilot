@@ -16,18 +16,24 @@ import devPilot.backend.services.ai.RagSettings;
 public class CodeChunker {
        private final TokenTextSplitter splitter;
     private final CodeFileFilter fileFilter;
+    private final int chunkTokens;
 
   
     public CodeChunker(
             @Value("${app.indexing.chunk-size:800}") int chunkSize,
             CodeFileFilter fileFilter) {
         // Spring AI splits by tokens; ~4 characters per token is a reasonable default for code.
-        int chunkTokens = Math.max(50, chunkSize / 4);
+        this.chunkTokens = Math.max(50, chunkSize / 4);
 
         this.splitter = TokenTextSplitter.builder()
                 .withChunkSize(chunkTokens)
                 .build();
         this.fileFilter = fileFilter;
+    }
+
+    /** Target chunk size in tokens (recorded by the retrieval evaluation). */
+    public int chunkTokens() {
+        return chunkTokens;
     }
 
       public List<Document> chunkFile(String repoId, String filePath, String content) {

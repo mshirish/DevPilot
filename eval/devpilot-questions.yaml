@@ -1,0 +1,184 @@
+# Retrieval evaluation questions for the DevPilot codebase (repo: mshirish/DevPilot).
+#
+# Each question lists the file(s) that hold the answer. A question counts as a hit at k when
+# ANY expected file is among the top-k retrieved files. For cross-file questions, the results
+# also report whether ALL expected files were retrieved.
+#
+# Rules for editing: every expected path must exist on main and be indexable (see
+# CodeFileFilter). Write questions the way a visitor would ask them; don't paste code lines.
+# Bump `version` whenever questions or expected files change, so results stay comparable.
+version: 1
+repo: mshirish/DevPilot
+
+questions:
+  # ---- identifier: names a specific class, method or setting ----
+  - id: id-01
+    category: identifier
+    question: Where does GithubApiClient attach the user's GitHub token to its requests?
+    expected:
+      - backend/src/main/java/devPilot/backend/services/github/GithubApiClient.java
+
+  - id: id-02
+    category: identifier
+    question: What does VectorBatchWriter do when the embedding API answers with a 429?
+    expected:
+      - backend/src/main/java/devPilot/backend/services/indexing/VectorBatchWriter.java
+
+  - id: id-03
+    category: identifier
+    question: What does IndexingRecovery do when the server starts?
+    expected:
+      - backend/src/main/java/devPilot/backend/services/indexing/IndexingRecovery.java
+
+  - id: id-04
+    category: identifier
+    question: How does CodeChunker split a source file into chunks, and how big are they?
+    expected:
+      - backend/src/main/java/devPilot/backend/services/indexing/CodeChunker.java
+
+  - id: id-05
+    category: identifier
+    question: What problem does EmbeddingResponseCompat work around?
+    expected:
+      - backend/src/main/java/devPilot/backend/config/EmbeddingResponseCompat.java
+
+  - id: id-06
+    category: identifier
+    question: What is TOP_K_CHUNKS and how many chunks does a chat question retrieve?
+    expected:
+      - backend/src/main/java/devPilot/backend/services/ai/RagSettings.java
+      - backend/src/main/java/devPilot/backend/services/ai/CodeContextRetriever.java
+
+  - id: id-07
+    category: identifier
+    question: How does AiErrors tell a daily quota error apart from a per-minute rate limit?
+    expected:
+      - backend/src/main/java/devPilot/backend/services/ai/AiErrors.java
+
+  - id: id-08
+    category: identifier
+    question: What does the useStreamChat hook do when sending a message fails?
+    expected:
+      - client/hooks/use-chat.ts
+
+  # ---- conceptual: behavior described in plain words ----
+  - id: con-01
+    category: conceptual
+    question: How does guest sign-in work for people without a GitHub account?
+    expected:
+      - backend/src/main/java/devPilot/backend/controllers/AuthController.java
+      - backend/src/main/java/devPilot/backend/services/UserService.java
+
+  - id: con-02
+    category: conceptual
+    question: How many questions can a demo visitor ask, and where is that limit enforced?
+    expected:
+      - backend/src/main/java/devPilot/backend/services/ChatService.java
+      - backend/src/main/java/devPilot/backend/config/DemoMode.java
+
+  - id: con-03
+    category: conceptual
+    question: How are users' GitHub access tokens protected in the database?
+    expected:
+      - backend/src/main/java/devPilot/backend/services/UserService.java
+      - backend/src/main/java/devPilot/backend/config/CryptoConfig.java
+
+  - id: con-04
+    category: conceptual
+    question: Which files are skipped when a repository gets indexed?
+    expected:
+      - backend/src/main/java/devPilot/backend/services/indexing/CodeFileFilter.java
+
+  - id: con-05
+    category: conceptual
+    question: How is the AI's answer streamed to the browser while it is being generated?
+    expected:
+      - backend/src/main/java/devPilot/backend/services/ai/ChatStreamHandler.java
+      - client/lib/stream-chat.ts
+
+  - id: con-06
+    category: conceptual
+    question: What happens to my question if the AI fails before it can answer?
+    expected:
+      - backend/src/main/java/devPilot/backend/services/ai/ChatStreamHandler.java
+      - backend/src/main/java/devPilot/backend/services/ChatService.java
+
+  - id: con-07
+    category: conceptual
+    question: How does the app find the code that is relevant to a question?
+    expected:
+      - backend/src/main/java/devPilot/backend/services/ai/CodeContextRetriever.java
+
+  - id: con-08
+    category: conceptual
+    question: What instructions is the AI given about how to answer?
+    expected:
+      - backend/src/main/java/devPilot/backend/services/ai/ChatPromptBuilder.java
+
+  - id: con-09
+    category: conceptual
+    question: Why does the login page sometimes say the server is waking up?
+    expected:
+      - client/app/login/page.tsx
+      - client/hooks/use-auth.ts
+
+  - id: con-10
+    category: conceptual
+    question: What stops someone who isn't signed in from opening the dashboard?
+    expected:
+      - client/proxy.ts
+
+  # ---- cross-file: the answer spans two or more files ----
+  - id: x-01
+    category: cross-file
+    question: Walk me through what happens from clicking Index until the repository is ready.
+    expected:
+      - backend/src/main/java/devPilot/backend/controllers/RepoController.java
+      - backend/src/main/java/devPilot/backend/services/indexing/IndexingService.java
+      - backend/src/main/java/devPilot/backend/services/indexing/VectorBatchWriter.java
+
+  - id: x-02
+    category: cross-file
+    question: How does a question typed in the chat box travel to the backend and back?
+    expected:
+      - client/hooks/use-chat.ts
+      - client/lib/stream-chat.ts
+      - backend/src/main/java/devPilot/backend/controllers/ChatController.java
+      - backend/src/main/java/devPilot/backend/services/ChatService.java
+
+  - id: x-03
+    category: cross-file
+    question: How does a rate limit from the AI provider end up as a friendly message for the user?
+    expected:
+      - backend/src/main/java/devPilot/backend/services/ai/AiErrors.java
+      - backend/src/main/java/devPilot/backend/exceptions/GlobalExceptionHandler.java
+      - backend/src/main/java/devPilot/backend/services/ai/ChatStreamHandler.java
+
+  - id: x-04
+    category: cross-file
+    question: In demo mode, who can sync and index repositories, and which repos do visitors see?
+    expected:
+      - backend/src/main/java/devPilot/backend/services/RepoService.java
+      - backend/src/main/java/devPilot/backend/config/DemoMode.java
+      - client/components/dashboard/repo-dashboard.tsx
+
+  # ---- config: settings, Docker, deployment ----
+  - id: cfg-01
+    category: config
+    question: Which Gemini models and embedding size does the app use by default?
+    expected:
+      - backend/src/main/resources/application.properties
+      - render.yaml
+
+  - id: cfg-02
+    category: config
+    question: How is the backend deployed to Render?
+    expected:
+      - render.yaml
+      - DEPLOY.md
+
+  - id: cfg-03
+    category: config
+    question: How does the frontend forward API calls to the backend in production?
+    expected:
+      - client/next.config.ts

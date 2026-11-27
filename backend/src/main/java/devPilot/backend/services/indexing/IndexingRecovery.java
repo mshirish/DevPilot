@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,6 +22,9 @@ import lombok.extern.slf4j.Slf4j;
  * <p>Assumes a single backend instance: with several, this would also fail jobs running elsewhere.
  */
 @Component
+// The retrieval evaluation (eval profile) shares the database with a running app; it must not
+// fail that app's indexing jobs
+@Profile("!eval")
 @RequiredArgsConstructor
 @Slf4j
 public class IndexingRecovery {

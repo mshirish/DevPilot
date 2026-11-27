@@ -2,6 +2,7 @@ package devPilot.backend.services.ai;
 
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -20,17 +21,7 @@ public class CodeContextRetriever {
     private final CitationMapper citationMapper; 
 
      public RetrievedContext retrieve(UUID repositoryId, String question) {
-        var filter = new FilterExpressionBuilder()
-                .eq(RagSettings.METADATA_REPO_ID, repositoryId.toString())
-                .build();
-
-        var search = SearchRequest.builder()
-                .query(question)
-                .topK(RagSettings.TOP_K_CHUNKS)
-                .filterExpression(filter)
-                .build();
-
-        var documents = vectorStore.similaritySearch(search);
+        var documents = searchChunks(repositoryId, question, RagSettings.TOP_K_CHUNKS);
 
         var citations = documents.stream()
                 .map(citationMapper::fromDocument)
@@ -46,5 +37,25 @@ public class CodeContextRetriever {
         }
 
         return new RetrievedContext(citations, contextText);
+    }
+
+    /**
+     * The retrieval step on its own: embeds the question once and returns the {@code topK} most
+     * similar chunks of one repository, best first. Chat uses {@link RagSettings#TOP_K_CHUNKS};
+     * the retrieval evaluation (eval profile) calls this directly so it measures exactly what
+     * chat retrieves.
+     */
+    public List<Document> searchChunks(UUID repositoryId, String question, int topK) {
+        var filter = new FilterExpressionBuilder()
+                .eq(RagSettings.METADATA_REPO_ID, repositoryId.toString())
+                .build();
+
+        var search = SearchRequest.builder()
+                .query(question)
+                .topK(topK)
+                .filterExpression(filter)
+                .build();
+
+        return vectorStore.similaritySearch(search);
     }
 }

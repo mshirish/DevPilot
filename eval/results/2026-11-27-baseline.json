@@ -1,0 +1,270 @@
+{
+  "run" : {
+    "label" : "baseline",
+    "startedAt" : "2026-11-27T21:20:48Z",
+    "appCommit" : "673475f2b5c6 (+ uncommitted changes)",
+    "repo" : "mshirish/DevPilot",
+    "repoBranch" : "main",
+    "repoIndexedAt" : "2026-11-27T21:15:28.071526Z",
+    "repoCommit" : "673475f2b5c6",
+    "filesIndexed" : 187,
+    "chunkCount" : 764,
+    "embeddingModel" : "gemini-embedding-001",
+    "embeddingDimensions" : 1536,
+    "chunkSizeChars" : 800,
+    "chunkSizeTokens" : 200,
+    "topK" : 10,
+    "chatTopK" : 8,
+    "questionsFile" : "eval/devpilot-questions.yaml",
+    "questionsVersion" : 1,
+    "questionsSha256" : "bdd15607c0869469e6509453329b82b18d06ef5267ef5a01cebf4042fd100226"
+  },
+  "summary" : {
+    "questions" : 25,
+    "recall@1" : 0.4,
+    "recall@3" : 0.92,
+    "recall@5" : 0.96,
+    "recall@8" : 1.0,
+    "recall@10" : 1.0,
+    "mrr" : 0.662
+  },
+  "categories" : {
+    "identifier" : {
+      "questions" : 8,
+      "recall@1" : 0.75,
+      "recall@3" : 1.0,
+      "recall@5" : 1.0,
+      "recall@8" : 1.0,
+      "recall@10" : 1.0,
+      "mrr" : 0.875
+    },
+    "conceptual" : {
+      "questions" : 10,
+      "recall@1" : 0.2,
+      "recall@3" : 0.8,
+      "recall@5" : 0.9,
+      "recall@8" : 1.0,
+      "recall@10" : 1.0,
+      "mrr" : 0.521
+    },
+    "cross-file" : {
+      "questions" : 4,
+      "recall@1" : 0.25,
+      "recall@3" : 1.0,
+      "recall@5" : 1.0,
+      "recall@8" : 1.0,
+      "recall@10" : 1.0,
+      "mrr" : 0.625
+    },
+    "config" : {
+      "questions" : 3,
+      "recall@1" : 0.333,
+      "recall@3" : 1.0,
+      "recall@5" : 1.0,
+      "recall@8" : 1.0,
+      "recall@10" : 1.0,
+      "mrr" : 0.611
+    }
+  },
+  "questions" : [ {
+    "id" : "id-01",
+    "category" : "identifier",
+    "question" : "Where does GithubApiClient attach the user's GitHub token to its requests?",
+    "expected" : [ "backend/src/main/java/devPilot/backend/services/github/GithubApiClient.java" ],
+    "firstCorrectRank" : 1,
+    "allExpectedRetrieved" : true,
+    "retrievedFiles" : [ "backend/src/main/java/devPilot/backend/services/github/GithubApiClient.java", "backend/src/main/java/devPilot/backend/services/github/GithubApiClient.java", "backend/src/main/java/devPilot/backend/services/github/GithubApiClient.java", "backend/src/main/java/devPilot/backend/services/github/GithubApiClient.java", "backend/src/main/java/devPilot/backend/services/github/GithubApiClient.java", "backend/src/main/java/devPilot/backend/security/GithubOAuth2UserService.java", "backend/src/main/java/devPilot/backend/security/GithubOAuth2UserService.java", "backend/src/main/java/devPilot/backend/services/RepoService.java", "client/lib/api.ts", "backend/src/main/java/devPilot/backend/controllers/AuthController.java" ]
+  }, {
+    "id" : "id-02",
+    "category" : "identifier",
+    "question" : "What does VectorBatchWriter do when the embedding API answers with a 429?",
+    "expected" : [ "backend/src/main/java/devPilot/backend/services/indexing/VectorBatchWriter.java" ],
+    "firstCorrectRank" : 1,
+    "allExpectedRetrieved" : true,
+    "retrievedFiles" : [ "backend/src/main/java/devPilot/backend/services/indexing/VectorBatchWriter.java", "backend/src/test/java/devPilot/backend/services/indexing/VectorBatchWriterTests.java", "backend/src/main/java/devPilot/backend/services/indexing/VectorBatchWriter.java", "backend/src/main/java/devPilot/backend/services/indexing/VectorBatchWriter.java", "backend/src/main/java/devPilot/backend/services/indexing/VectorBatchWriter.java", "backend/src/test/java/devPilot/backend/services/indexing/VectorBatchWriterTests.java", "backend/src/test/java/devPilot/backend/services/indexing/VectorBatchWriterTests.java", "backend/src/test/java/devPilot/backend/services/indexing/VectorBatchWriterTests.java", "backend/src/main/java/devPilot/backend/services/indexing/VectorBatchWriter.java", "backend/src/main/java/devPilot/backend/services/indexing/IndexingService.java" ]
+  }, {
+    "id" : "id-03",
+    "category" : "identifier",
+    "question" : "What does IndexingRecovery do when the server starts?",
+    "expected" : [ "backend/src/main/java/devPilot/backend/services/indexing/IndexingRecovery.java" ],
+    "firstCorrectRank" : 1,
+    "allExpectedRetrieved" : true,
+    "retrievedFiles" : [ "backend/src/main/java/devPilot/backend/services/indexing/IndexingRecovery.java", "backend/src/main/java/devPilot/backend/services/indexing/IndexingRecovery.java", "backend/src/main/java/devPilot/backend/services/indexing/IndexingService.java", "client/components/chat/indexing-state.tsx", "backend/src/main/java/devPilot/backend/services/indexing/IndexingService.java", "backend/src/main/java/devPilot/backend/services/indexing/IndexingService.java", "backend/src/main/java/devPilot/backend/services/indexing/IndexingService.java", "backend/src/main/java/devPilot/backend/services/indexing/IndexingService.java", "client/components/chat/indexing-state.tsx", "backend/src/main/java/devPilot/backend/entity/Repository.java" ]
+  }, {
+    "id" : "id-04",
+    "category" : "identifier",
+    "question" : "How does CodeChunker split a source file into chunks, and how big are they?",
+    "expected" : [ "backend/src/main/java/devPilot/backend/services/indexing/CodeChunker.java" ],
+    "firstCorrectRank" : 1,
+    "allExpectedRetrieved" : true,
+    "retrievedFiles" : [ "backend/src/main/java/devPilot/backend/services/indexing/CodeChunker.java", "backend/src/main/java/devPilot/backend/services/indexing/CodeChunker.java", "backend/src/main/java/devPilot/backend/services/indexing/CodeChunker.java", "backend/src/main/java/devPilot/backend/services/indexing/IndexingService.java", "backend/src/main/java/devPilot/backend/services/indexing/VectorBatchWriter.java", "client/app/page.tsx", "backend/src/main/java/devPilot/backend/services/indexing/CodeFileFilter.java", "backend/src/main/java/devPilot/backend/services/indexing/IndexingService.java", "backend/src/main/resources/application.properties", "client/tsconfig.json" ]
+  }, {
+    "id" : "id-05",
+    "category" : "identifier",
+    "question" : "What problem does EmbeddingResponseCompat work around?",
+    "expected" : [ "backend/src/main/java/devPilot/backend/config/EmbeddingResponseCompat.java" ],
+    "firstCorrectRank" : 1,
+    "allExpectedRetrieved" : true,
+    "retrievedFiles" : [ "backend/src/main/java/devPilot/backend/config/EmbeddingResponseCompat.java", "backend/src/main/java/devPilot/backend/config/EmbeddingResponseCompat.java", "backend/src/test/java/devPilot/backend/config/EmbeddingResponseCompatTests.java", "backend/src/main/java/devPilot/backend/config/EmbeddingResponseCompat.java", "backend/src/test/java/devPilot/backend/config/EmbeddingResponseCompatTests.java", "backend/src/test/java/devPilot/backend/config/EmbeddingResponseCompatTests.java", "backend/src/main/java/devPilot/backend/services/ai/ChatStreamHandler.java", "backend/src/main/java/devPilot/backend/services/ai/ChatStreamHandler.java", "backend/src/main/java/devPilot/backend/exceptions/GlobalExceptionHandler.java", "DEPLOY.md" ]
+  }, {
+    "id" : "id-06",
+    "category" : "identifier",
+    "question" : "What is TOP_K_CHUNKS and how many chunks does a chat question retrieve?",
+    "expected" : [ "backend/src/main/java/devPilot/backend/services/ai/RagSettings.java", "backend/src/main/java/devPilot/backend/services/ai/CodeContextRetriever.java" ],
+    "firstCorrectRank" : 2,
+    "allExpectedRetrieved" : false,
+    "retrievedFiles" : [ "render.yaml", "backend/src/main/java/devPilot/backend/services/ai/RagSettings.java", "render.yaml", "docker-compose.yml", "backend/src/main/resources/application.properties", "DEPLOY.md", "backend/src/main/java/devPilot/backend/services/ChatService.java", "backend/src/main/resources/application.properties", "backend/src/main/resources/application.properties", "backend/src/main/resources/application.properties" ]
+  }, {
+    "id" : "id-07",
+    "category" : "identifier",
+    "question" : "How does AiErrors tell a daily quota error apart from a per-minute rate limit?",
+    "expected" : [ "backend/src/main/java/devPilot/backend/services/ai/AiErrors.java" ],
+    "firstCorrectRank" : 2,
+    "allExpectedRetrieved" : true,
+    "retrievedFiles" : [ "backend/src/test/java/devPilot/backend/services/ai/AiErrorsTests.java", "backend/src/main/java/devPilot/backend/services/ai/AiErrors.java", "backend/src/main/java/devPilot/backend/services/ai/AiErrors.java", "backend/src/test/java/devPilot/backend/services/ai/AiErrorsTests.java", "backend/src/test/java/devPilot/backend/services/ai/AiErrorsTests.java", "backend/src/main/java/devPilot/backend/exceptions/GlobalExceptionHandler.java", "backend/src/main/java/devPilot/backend/services/ai/AiErrors.java", "backend/src/test/java/devPilot/backend/services/indexing/VectorBatchWriterTests.java", "backend/src/test/java/devPilot/backend/DemoChatLimitsIntegrationTests.java", "backend/src/main/java/devPilot/backend/exceptions/TooManyRequestsException.java" ]
+  }, {
+    "id" : "id-08",
+    "category" : "identifier",
+    "question" : "What does the useStreamChat hook do when sending a message fails?",
+    "expected" : [ "client/hooks/use-chat.ts" ],
+    "firstCorrectRank" : 1,
+    "allExpectedRetrieved" : true,
+    "retrievedFiles" : [ "client/hooks/use-chat.ts", "client/hooks/use-chat.ts", "client/hooks/use-chat.ts", "client/hooks/use-chat.ts", "client/hooks/use-chat.ts", "client/components/chat/chat-view.tsx", "client/components/chat/chat-composer.tsx", "client/lib/stream-chat.ts", "client/hooks/use-chat.ts", "client/hooks/use-chat.ts" ]
+  }, {
+    "id" : "con-01",
+    "category" : "conceptual",
+    "question" : "How does guest sign-in work for people without a GitHub account?",
+    "expected" : [ "backend/src/main/java/devPilot/backend/controllers/AuthController.java", "backend/src/main/java/devPilot/backend/services/UserService.java" ],
+    "firstCorrectRank" : 2,
+    "allExpectedRetrieved" : true,
+    "retrievedFiles" : [ "DEPLOY.md", "backend/src/main/java/devPilot/backend/services/UserService.java", "backend/src/test/java/devPilot/backend/DemoModeIntegrationTests.java", "client/app/login/page.tsx", "backend/src/main/java/devPilot/backend/controllers/AuthController.java", "DEPLOY.md", "backend/src/main/java/devPilot/backend/services/UserService.java", "backend/src/main/java/devPilot/backend/entity/User.java", "client/app/login/page.tsx", "backend/src/main/java/devPilot/backend/controllers/AuthController.java" ]
+  }, {
+    "id" : "con-02",
+    "category" : "conceptual",
+    "question" : "How many questions can a demo visitor ask, and where is that limit enforced?",
+    "expected" : [ "backend/src/main/java/devPilot/backend/services/ChatService.java", "backend/src/main/java/devPilot/backend/config/DemoMode.java" ],
+    "firstCorrectRank" : 4,
+    "allExpectedRetrieved" : true,
+    "retrievedFiles" : [ "backend/src/test/java/devPilot/backend/DemoChatLimitsIntegrationTests.java", "DEPLOY.md", "backend/src/test/java/devPilot/backend/DemoChatLimitsIntegrationTests.java", "backend/src/main/java/devPilot/backend/services/ChatService.java", "backend/src/main/java/devPilot/backend/services/ChatService.java", "backend/src/main/java/devPilot/backend/config/DemoMode.java", "DEPLOY.md", "client/app/login/page.tsx", "backend/src/main/java/devPilot/backend/config/DemoMode.java", "backend/src/main/resources/application.properties" ]
+  }, {
+    "id" : "con-03",
+    "category" : "conceptual",
+    "question" : "How are users' GitHub access tokens protected in the database?",
+    "expected" : [ "backend/src/main/java/devPilot/backend/services/UserService.java", "backend/src/main/java/devPilot/backend/config/CryptoConfig.java" ],
+    "firstCorrectRank" : 1,
+    "allExpectedRetrieved" : false,
+    "retrievedFiles" : [ "backend/src/main/java/devPilot/backend/services/UserService.java", "backend/src/main/java/devPilot/backend/services/UserService.java", "backend/src/main/java/devPilot/backend/services/github/GithubApiClient.java", "backend/src/main/java/devPilot/backend/entity/User.java", "DEPLOY.md", "backend/src/main/java/devPilot/backend/services/github/GithubApiClient.java", "backend/src/main/java/devPilot/backend/services/UserService.java", "backend/src/main/resources/application.properties", "backend/src/main/java/devPilot/backend/services/github/GithubApiClient.java", "docker-compose.yml" ]
+  }, {
+    "id" : "con-04",
+    "category" : "conceptual",
+    "question" : "Which files are skipped when a repository gets indexed?",
+    "expected" : [ "backend/src/main/java/devPilot/backend/services/indexing/CodeFileFilter.java" ],
+    "firstCorrectRank" : 2,
+    "allExpectedRetrieved" : true,
+    "retrievedFiles" : [ "backend/src/main/java/devPilot/backend/services/indexing/IndexingService.java", "backend/src/main/java/devPilot/backend/services/indexing/CodeFileFilter.java", "backend/src/main/java/devPilot/backend/services/indexing/CodeFileFilter.java", "backend/src/main/java/devPilot/backend/services/indexing/IndexingService.java", "backend/src/main/java/devPilot/backend/services/indexing/IndexingService.java", "backend/src/main/java/devPilot/backend/services/indexing/CodeFileFilter.java", "backend/src/main/java/devPilot/backend/services/indexing/IndexingService.java", "backend/src/main/java/devPilot/backend/services/indexing/IndexingService.java", "backend/src/main/java/devPilot/backend/services/indexing/IndexingService.java", "backend/src/main/java/devPilot/backend/services/indexing/IndexingRecovery.java" ]
+  }, {
+    "id" : "con-05",
+    "category" : "conceptual",
+    "question" : "How is the AI's answer streamed to the browser while it is being generated?",
+    "expected" : [ "backend/src/main/java/devPilot/backend/services/ai/ChatStreamHandler.java", "client/lib/stream-chat.ts" ],
+    "firstCorrectRank" : 3,
+    "allExpectedRetrieved" : true,
+    "retrievedFiles" : [ "client/hooks/use-chat.ts", "client/hooks/use-chat.ts", "backend/src/main/java/devPilot/backend/services/ai/ChatStreamHandler.java", "backend/src/main/java/devPilot/backend/services/ai/ChatStreamHandler.java", "client/lib/stream-chat.ts", "client/components/chat/chat-messages.tsx", "client/hooks/use-chat.ts", "client/lib/stream-chat.ts", "client/lib/stream-chat.ts", "backend/src/main/java/devPilot/backend/services/ai/ChatStreamHandler.java" ]
+  }, {
+    "id" : "con-06",
+    "category" : "conceptual",
+    "question" : "What happens to my question if the AI fails before it can answer?",
+    "expected" : [ "backend/src/main/java/devPilot/backend/services/ai/ChatStreamHandler.java", "backend/src/main/java/devPilot/backend/services/ChatService.java" ],
+    "firstCorrectRank" : 8,
+    "allExpectedRetrieved" : false,
+    "retrievedFiles" : [ "backend/src/test/java/devPilot/backend/ChatFailureCleanupIntegrationTests.java", "DEPLOY.md", "backend/src/test/java/devPilot/backend/ChatFailureCleanupIntegrationTests.java", "backend/src/test/java/devPilot/backend/ChatFailureCleanupIntegrationTests.java", "client/hooks/use-chat.ts", "DEPLOY.md", "backend/src/test/java/devPilot/backend/ChatFailureCleanupIntegrationTests.java", "backend/src/main/java/devPilot/backend/services/ai/ChatStreamHandler.java", "backend/src/test/java/devPilot/backend/DemoChatLimitsIntegrationTests.java", "DEPLOY.md" ]
+  }, {
+    "id" : "con-07",
+    "category" : "conceptual",
+    "question" : "How does the app find the code that is relevant to a question?",
+    "expected" : [ "backend/src/main/java/devPilot/backend/services/ai/CodeContextRetriever.java" ],
+    "firstCorrectRank" : 2,
+    "allExpectedRetrieved" : true,
+    "retrievedFiles" : [ "client/app/page.tsx", "backend/src/main/java/devPilot/backend/services/ai/CodeContextRetriever.java", "README.md", "README.md", "README.md", "DEPLOY.md", "backend/src/main/java/devPilot/backend/services/ai/CodeContextRetriever.java", "backend/src/main/java/devPilot/backend/services/ChatService.java", "DEPLOY.md", "backend/src/main/resources/application.properties" ]
+  }, {
+    "id" : "con-08",
+    "category" : "conceptual",
+    "question" : "What instructions is the AI given about how to answer?",
+    "expected" : [ "backend/src/main/java/devPilot/backend/services/ai/ChatPromptBuilder.java" ],
+    "firstCorrectRank" : 1,
+    "allExpectedRetrieved" : true,
+    "retrievedFiles" : [ "backend/src/main/java/devPilot/backend/services/ai/ChatPromptBuilder.java", "client/components/chat/chat-messages.tsx", "render.yaml", "README.md", "DEPLOY.md", "backend/src/main/java/devPilot/backend/services/ai/ChatStreamHandler.java", "backend/src/main/java/devPilot/backend/services/ChatService.java", "client/app/page.tsx", "client/CLAUDE.md", "backend/src/main/resources/application.properties" ]
+  }, {
+    "id" : "con-09",
+    "category" : "conceptual",
+    "question" : "Why does the login page sometimes say the server is waking up?",
+    "expected" : [ "client/app/login/page.tsx", "client/hooks/use-auth.ts" ],
+    "firstCorrectRank" : 2,
+    "allExpectedRetrieved" : true,
+    "retrievedFiles" : [ "DEPLOY.md", "client/app/login/page.tsx", "client/components/providers/require-auth.tsx", "DEPLOY.md", "client/app/login/page.tsx", "client/app/login/page.tsx", "client/app/login/page.tsx", "DEPLOY.md", "DEPLOY.md", "client/hooks/use-auth.ts" ]
+  }, {
+    "id" : "con-10",
+    "category" : "conceptual",
+    "question" : "What stops someone who isn't signed in from opening the dashboard?",
+    "expected" : [ "client/proxy.ts" ],
+    "firstCorrectRank" : 2,
+    "allExpectedRetrieved" : true,
+    "retrievedFiles" : [ "client/app/dashboard/page.tsx", "client/proxy.ts", "DEPLOY.md", "client/components/dashboard/settings-dashboard.tsx", "client/app/dashboard/overview/page.tsx", "client/proxy.ts", "client/app/auth/callback/page.tsx", "backend/src/test/java/devPilot/backend/DemoModeIntegrationTests.java", "client/app/login/page.tsx", "backend/src/test/java/devPilot/backend/DemoModeIntegrationTests.java" ]
+  }, {
+    "id" : "x-01",
+    "category" : "cross-file",
+    "question" : "Walk me through what happens from clicking Index until the repository is ready.",
+    "expected" : [ "backend/src/main/java/devPilot/backend/controllers/RepoController.java", "backend/src/main/java/devPilot/backend/services/indexing/IndexingService.java", "backend/src/main/java/devPilot/backend/services/indexing/VectorBatchWriter.java" ],
+    "firstCorrectRank" : 2,
+    "allExpectedRetrieved" : false,
+    "retrievedFiles" : [ "DEPLOY.md", "backend/src/main/java/devPilot/backend/services/indexing/IndexingService.java", "DEPLOY.md", "backend/src/main/java/devPilot/backend/entity/Repository.java", "backend/src/main/java/devPilot/backend/services/indexing/IndexingService.java", "client/components/chat/indexing-state.tsx", "backend/src/main/java/devPilot/backend/services/indexing/IndexingRecovery.java", "backend/src/main/java/devPilot/backend/services/indexing/IndexingService.java", "backend/src/main/java/devPilot/backend/controllers/RepoController.java", "client/app/page.tsx" ]
+  }, {
+    "id" : "x-02",
+    "category" : "cross-file",
+    "question" : "How does a question typed in the chat box travel to the backend and back?",
+    "expected" : [ "client/hooks/use-chat.ts", "client/lib/stream-chat.ts", "backend/src/main/java/devPilot/backend/controllers/ChatController.java", "backend/src/main/java/devPilot/backend/services/ChatService.java" ],
+    "firstCorrectRank" : 2,
+    "allExpectedRetrieved" : false,
+    "retrievedFiles" : [ "DEPLOY.md", "backend/src/main/java/devPilot/backend/services/ChatService.java", "backend/src/test/java/devPilot/backend/ChatFailureCleanupIntegrationTests.java", "client/hooks/use-chat.ts", "client/hooks/use-chat.ts", "backend/src/main/java/devPilot/backend/services/ChatService.java", "backend/src/main/java/devPilot/backend/services/ai/ChatStreamHandler.java", "backend/src/test/java/devPilot/backend/DemoChatLimitsIntegrationTests.java", "backend/src/main/java/devPilot/backend/controllers/ChatController.java", "client/components/chat/chat-messages.tsx" ]
+  }, {
+    "id" : "x-03",
+    "category" : "cross-file",
+    "question" : "How does a rate limit from the AI provider end up as a friendly message for the user?",
+    "expected" : [ "backend/src/main/java/devPilot/backend/services/ai/AiErrors.java", "backend/src/main/java/devPilot/backend/exceptions/GlobalExceptionHandler.java", "backend/src/main/java/devPilot/backend/services/ai/ChatStreamHandler.java" ],
+    "firstCorrectRank" : 1,
+    "allExpectedRetrieved" : false,
+    "retrievedFiles" : [ "backend/src/main/java/devPilot/backend/services/ai/AiErrors.java", "backend/src/test/java/devPilot/backend/services/ai/AiErrorsTests.java", "backend/src/main/java/devPilot/backend/services/ai/AiErrors.java", "backend/src/main/java/devPilot/backend/exceptions/GlobalExceptionHandler.java", "backend/src/main/java/devPilot/backend/services/indexing/VectorBatchWriter.java", "backend/src/main/java/devPilot/backend/services/ChatService.java", "backend/src/main/java/devPilot/backend/services/ai/AiErrors.java", "backend/src/test/java/devPilot/backend/services/ai/AiErrorsTests.java", "client/hooks/use-chat.ts", "backend/src/test/java/devPilot/backend/DemoChatLimitsIntegrationTests.java" ]
+  }, {
+    "id" : "x-04",
+    "category" : "cross-file",
+    "question" : "In demo mode, who can sync and index repositories, and which repos do visitors see?",
+    "expected" : [ "backend/src/main/java/devPilot/backend/services/RepoService.java", "backend/src/main/java/devPilot/backend/config/DemoMode.java", "client/components/dashboard/repo-dashboard.tsx" ],
+    "firstCorrectRank" : 2,
+    "allExpectedRetrieved" : true,
+    "retrievedFiles" : [ "DEPLOY.md", "backend/src/main/java/devPilot/backend/services/RepoService.java", "backend/src/test/java/devPilot/backend/DemoModeIntegrationTests.java", "DEPLOY.md", "DEPLOY.md", "backend/src/main/java/devPilot/backend/services/RepoService.java", "client/app/login/page.tsx", "client/components/dashboard/repo-dashboard.tsx", "backend/src/test/java/devPilot/backend/config/DemoModeTests.java", "backend/src/main/java/devPilot/backend/config/DemoMode.java" ]
+  }, {
+    "id" : "cfg-01",
+    "category" : "config",
+    "question" : "Which Gemini models and embedding size does the app use by default?",
+    "expected" : [ "backend/src/main/resources/application.properties", "render.yaml" ],
+    "firstCorrectRank" : 2,
+    "allExpectedRetrieved" : true,
+    "retrievedFiles" : [ "DEPLOY.md", "render.yaml", "backend/src/main/resources/application.properties", "docker-compose.yml", "backend/src/main/resources/application.properties", "DEPLOY.md", "DEPLOY.md", "render.yaml", "DEPLOY.md", "docker-compose.yml" ]
+  }, {
+    "id" : "cfg-02",
+    "category" : "config",
+    "question" : "How is the backend deployed to Render?",
+    "expected" : [ "render.yaml", "DEPLOY.md" ],
+    "firstCorrectRank" : 1,
+    "allExpectedRetrieved" : true,
+    "retrievedFiles" : [ "DEPLOY.md", "DEPLOY.md", "DEPLOY.md", "render.yaml", "DEPLOY.md", "DEPLOY.md", "DEPLOY.md", "DEPLOY.md", "DEPLOY.md", "render.yaml" ]
+  }, {
+    "id" : "cfg-03",
+    "category" : "config",
+    "question" : "How does the frontend forward API calls to the backend in production?",
+    "expected" : [ "client/next.config.ts" ],
+    "firstCorrectRank" : 3,
+    "allExpectedRetrieved" : true,
+    "retrievedFiles" : [ "DEPLOY.md", "DEPLOY.md", "client/next.config.ts", "DEPLOY.md", "client/lib/api.ts", "DEPLOY.md", "DEPLOY.md", "client/next.config.ts", "README.md", "client/lib/api.ts" ]
+  } ]
+}
