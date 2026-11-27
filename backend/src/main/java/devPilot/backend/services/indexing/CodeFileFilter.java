@@ -21,6 +21,9 @@ public class CodeFileFilter {
             "coverage",
             "out");
 
+    /** Retrieval evaluation data (eval/devpilot-questions.yaml, eval/results/), see above. */
+    private static final String SKIP_TOP_LEVEL_DIR = "eval/";
+
     private static final Set<String> ALLOWED_EXTENSIONS = Set.of(
             "java", "kt", "kts", "scala",
             "ts", "tsx", "js", "jsx", "mjs", "cjs",
@@ -54,6 +57,12 @@ public class CodeFileFilter {
             if (SKIP_DIR_PARTS.contains(part)) {
                 return false;
             }
+        }
+        // DevPilot's retrieval evaluation (questions next to their expected file paths, and result
+        // reports) would otherwise be retrieved instead of code and inflate the scores. Top level
+        // only, so a source folder called "eval" deeper in a repo is still indexed.
+        if (lower.startsWith(SKIP_TOP_LEVEL_DIR)) {
+            return false;
         }
 
         String fileName = lower.substring(lower.lastIndexOf('/') + 1);
